@@ -1,112 +1,61 @@
 "use client";
 
 import React from "react";
-import {
-  Box,
-  Flex,
-  Grid,
-  GridItem,
-  Text,
-  HStack,
-  Link,
-  Icon,
-  ClientOnly,
-} from "@chakra-ui/react";
-import { LuGithub, LuLinkedin, LuCopyright } from "react-icons/lu";
-
-// Import your new components
+import { Box, Grid, GridItem, ClientOnly, VStack } from "@chakra-ui/react";
 import ProfileSection from "@/components/features/ProfileSection";
 import ProjectsSection from "@/components/features/ProjectSection";
-import TerminalSection from "@/components/features/TerminalSection";
+import TerminalSection from "@/components/features/terminal/TerminalSection";
 import ExperienceSection from "@/components/features/ExperienceSection";
 import ContactSection from "@/components/features/ContactSection";
 import Footer from "@/components/features/Footer";
+import Background from "@/components/ui/Background";
+
 export default function Portfolio() {
   return (
     <Box
-      minH="100vh"
-      bg="#050505"
-      color="white"
-      p={{ base: 4, xl: 8 }}
-      fontFamily="sans-serif"
+      minH="100dvh"
+      p={{ base: 4, md: 8 }}
       position="relative"
-      overflow="hidden"
       display="flex"
       flexDirection="column"
     >
-      {/* Background Ambience */}
-      <Box
-        position="absolute"
-        top="-10%"
-        left="-20%"
-        w="70vw"
-        h="70vw"
-        bg="purple.900"
-        filter="blur(180px)"
-        opacity="0.3"
-        zIndex="0"
-      />
-      <Box
-        position="absolute"
-        bottom="-10%"
-        right="-10%"
-        w="40vw"
-        h="40vw"
-        bg="blue.900"
-        filter="blur(160px)"
-        opacity="0.15"
-        zIndex="0"
-      />
-      <Box
-        position="absolute"
-        inset="0"
-        zIndex="0"
-        opacity="0.04"
-        background="url('https://grainy-gradients.vercel.app/noise.svg')"
-      />
-
+      <Background />
       <ClientOnly>
         <Grid
-          // Grid Layout Props
-          flex={1}
-          templateColumns={{ base: "1fr", lg: "repeat(12, 1fr)" }}
-          templateRows={{ base: "auto", lg: "repeat(12, 1fr)" }}
-          gap={{ base: 4, lg: 4 }}
-          position="relative"
-          zIndex="1"
-          // Container Constraints (The Fix)
-          w="full"
-          maxW="1600px" // Stops resizing at a pleasant width
-          mx="auto" // Centers horizontally
-          alignSelf="center" // Centers vertically if screen is taller than content
+          maxW="1400px"
+          mx="auto"
+          gap={8}
+          flex="1"
+          width="full"
+          templateColumns={{
+            base: "1fr",
+            lg: "repeat(auto-fit, minmax(350px, 1fr))",
+            xl: "1fr 2fr 1fr",
+          }}
+          gridTemplateRows={{
+            base: "auto",
+            xl: "1fr auto",
+          }}
         >
-          {/* 1. PROFILE (10 rows) */}
-          <GridItem colSpan={{ base: 1, lg: 3 }} rowSpan={{ base: 1, lg: 10 }}>
+          <GridItem gridColumn={{ lg: "span 1" }}>
             <ProfileSection />
           </GridItem>
 
-          {/* 2. PROJECTS (5 rows) */}
-          <GridItem colSpan={{ base: 1, lg: 6 }} rowSpan={{ base: 1, lg: 5 }}>
-            <ProjectsSection />
+          <GridItem gridColumn={{ lg: "span 1", xl: "2" }} h="full">
+            <VStack gap={8} h="full" align="stretch">
+              <ProjectsSection />
+              <ExperienceSection />
+            </VStack>
           </GridItem>
 
-          {/* 3. TERMINAL (5 rows) */}
-          <GridItem colSpan={{ base: 1, lg: 3 }} rowSpan={{ base: 1, lg: 5 }}>
-            <TerminalSection />
+          <GridItem gridColumn={{ lg: "span 1" }} h="full">
+            <VStack gap={8} h="full" align="stretch">
+              <TerminalSection />
+              <ContactSection />
+            </VStack>
           </GridItem>
 
-          {/* 4. EXPERIENCE (5 rows) */}
-          <GridItem colSpan={{ base: 1, lg: 6 }} rowSpan={{ base: 1, lg: 5 }}>
-            <ExperienceSection />
-          </GridItem>
-
-          {/* 5. CONTACT (5 rows) */}
-          <GridItem colSpan={{ base: 1, lg: 3 }} rowSpan={{ base: 1, lg: 5 }}>
-            <ContactSection />
-          </GridItem>
-
-          {/* 6. FOOTER (Remaining 2 rows) */}
-          <GridItem colSpan={{ base: 1, lg: 12 }} rowSpan={{ base: 1, lg: 2 }}>
+          <GridItem gridColumn="1 / -1" mt="auto">
             <Footer />
           </GridItem>
         </Grid>
