@@ -5,8 +5,6 @@ import { Box } from "@chakra-ui/react";
 export default function SkipNavLink() {
   return (
     <Box
-      as="a"
-      href="#main-content"
       position="absolute"
       top="-100%"
       left={4}
