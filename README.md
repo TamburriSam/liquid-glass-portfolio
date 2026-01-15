@@ -1,6 +1,6 @@
 # Interactive Portfolio
 
-A personal portfolio website featuring a glassmorphism design and interactive terminal component. Built with modern 2026 web development standards.
+A personal portfolio website featuring an interactive terminal component.
 
 ## Stack
 
@@ -11,16 +11,6 @@ A personal portfolio website featuring a glassmorphism design and interactive te
 - **Animations**: Framer Motion
 - **State Management**: Zustand
 - **Language**: TypeScript 5
-
-## Design Philosophy
-
-This portfolio uses a liquid glass aesthetic with:
-
-- Backdrop blur effects (`backdropFilter: blur(20px)`)
-- Semi-transparent surfaces using `whiteAlpha` color tokens
-- Animated gradient text
-- Smooth transitions on all interactive elements
-- 8pt Grid System
 
 ## Architecture
 
@@ -39,14 +29,6 @@ The terminal traces represent:
 - `init`: Application startup sequence (TCP handshake, HTTP request, React hydration)
 - `contact`: User interaction flow when clicking contact button
 
-### Theming
-
-The theme is defined in `src/theme/glassStyles.ts` with standardized tokens:
-
-- `cardLayout`: Consistent padding (`base: 8`) and spacing
-- `glassCardStyles`: Base glass effect with `bg: rgba(5, 5, 8, 0.6)` and blur
-- `glassGradientStyles`: Gradient variant for accent cards
-- `glassSubtleStyles`: Inner card variant with hover states
 
 ## Getting Started
 
@@ -88,18 +70,3 @@ src/
     └── resume.ts          # TypeScript interfaces
 ```
 
-## Features
-
-- **Responsive Layout**: 3-column grid that adapts to screen size
-- **Interactive Terminal**: Simulates system traces with Zustand state
-- **Skills Visualization**: Progress bars for technical skills
-- **Glassmorphism**: Consistent blur and transparency effects
-- **Animations**: Smooth transitions using Framer Motion
-- **Resume Data**: Centralized in `resume.ts` for easy updates
-
-## Build
-
-```bash
-npm run build    # Production build
-npm start        # Start server
-```
