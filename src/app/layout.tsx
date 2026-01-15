@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Provider } from "@/components/ui/provider";
 import { RESUME_DATA } from "@/data/resume";
 import SkipNavLink from "@/components/ui/SkipNavLink";
+import { Analytics } from "@vercel/analytics/next";
 
 export const metadata: Metadata = {
   title: {
