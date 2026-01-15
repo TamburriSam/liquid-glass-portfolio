@@ -9,12 +9,13 @@ import {
 } from "@/theme/glassStyles";
 import GradientText from "@/components/ui/GradientText";
 
-interface GlassCardProps extends CardRootProps {
+// Use Omit to remove the original 'variant' from CardRootProps
+interface GlassCardProps extends Omit<CardRootProps, "variant"> {
   children: React.ReactNode;
-  title?: string; // Optional: If provided, renders a standard header
-  action?: React.ReactNode; // Optional: Top right button/icon
-  variant?: "base" | "gradient";
-  scrollable?: boolean; // If true, enables the internal scrollbar logic
+  title?: string;
+  action?: React.ReactNode;
+  variant?: "base" | "gradient"; // Now this won't clash
+  scrollable?: boolean;
 }
 
 export default function GlassCard({
